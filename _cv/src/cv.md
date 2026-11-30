@@ -3,32 +3,37 @@
 - me@prehensile.co.uk
 - [prehensile.co.uk](https://prehensile.co.uk/) and [prehensile.co.uk/timeline](https://prehensile.co.uk/timeline/)
 - [linkedin.com/in/henrycooke](https://www.linkedin.com/in/henrycooke/)
+- [github.com/prehensile](https://github.com/prehensile/)
 
 ## Creative Technology, Research & Development
 
-In over twenty years working in creative technology, I've developed a good nose for emerging technologies and how they might be put to use by professionals and the public.
+In over twenty years working in creative technology, I've developed a good nose for the potential of emerging technologies to professionals and the public alike.
 
-As a technologist, I've built websites, games, 3D environments, mobile and desktop apps, interactive stories, art installations, and many prototypes in both software and hardware. I've experimented with digital storytelling, natural language processing, spatial audio, machine learning, and made art from edge-cases of speech recognition and computer vision.
+As a technologist and software developer, I've built websites, games, 3D environments, mobile and desktop apps, installations, immersive theatre shows, and many exploratory prototypes in both software and hardware. I've experimented with digital storytelling, natural language processing, spatial audio, machine learning, and made art from edge-cases of speech recognition and computer vision.
 
 I have led successful teams both technical and cross-disciplinary — the latter is where my heart is, and where I believe the best work is done. I've done a lot of design, concepting, and pitching and I am trained in video & audio production.
 
 Recognitions for my work include a [BAFTA nomination](https://www.telegraph.co.uk/technology/mobile-phones/8475033/Malcolm-Tucker-iPhone-app-nominated-for-Bafta.html), [Best In Show at SXSWi](https://preloaded.com/work/launchball/), and [inauguration into MOMA's permanent collection](https://www.moma.org/explore/inside_out/2014/06/11/biophilia-the-first-app-in-momas-collection/). I led the team that created [the BBC's first voice driven app](https://www.bbc.co.uk/rd/blog/2017-09-voice-ui-inspection-chamber-audio-drama), and I'm a [published researcher](https://www.semanticscholar.org/author/Henry-Cooke/46422799) on voice interfaces, spatial audio, and [technology foresight](https://www.bbc.co.uk/rd/articles/2025-06-social-media-change-issues-problems-report).
 
-I've been an independent creative R&D consultant since 2024, helping clients understand novel and emerging technologies through research, strategy, and hands-on prototyping.
+I've been an independent creative R&D consultant since early 2025, helping clients understand novel and emerging technologies through research, strategy, and hands-on prototyping.
 
 ## Professional skills
 
-Trained Agile Project Manager, Product Owner, and Mental Health First Aider. Skilled facilitator and workshop leader. Empathetic leader, communicator, and consensus-builder. Adept at working with creative, operational, management, and engineering colleagues on their own terms, and fostering communication between disciplines. [Glue person](https://www.linkedin.com/pulse/glue-people-one-most-desired-job-market-enza-artino/). Engaging public speaker and precise and thoughtful writer.
+Trained Agile Project Manager, Product Owner, and Mental Health First Aider. Skilled facilitator and workshop leader. Empathetic leader, communicator, and consensus-builder. I speak with creative, operational, management, and engineering colleagues on their own terms, and foster communication between disciplines. [Glue person](https://www.linkedin.com/pulse/glue-people-one-most-desired-job-market-enza-artino/). Engaging public speaker and precise and thoughtful writer.
 
 ## Technical skills
 
-Expert in Python and a productive full-stack JS engineer. I can usually pick up whatever stack is most useful for the job at hand, including TypeScript, C/C++, Lua, C#, Swift, Java, TouchDesigner, etc. My experience with AI goes beyond the use of coding agents to building software infrastructure and tooling around LLMs and experimentation with low-end inference hardware in the lab.
+Expert in Python and productive in the JavaScript ecosystem: Node.js, Express, TypeScript, Vite, Vue, Svelte etc. I can usually pick up whatever stack is most useful for the task at hand, including C/C++, Lua, C#, Swift, Java, TouchDesigner, and so on. Equally at home on Windows, macOS, and Linux, and I use tools like Git, ssh, rsync, and bash/zsh every day.
 
-Former iOS and Flash developer. Extensive experience with Docker and building infrastructure on most common cloud providers and locally. Regularly work with Raspberry Pi, comfortable with Arduino, ESP32, and intermediate electronics. I'm competent with a soldering iron.
+Beyond everyday use of AI coding agents like Claude, I have [built LLM infrastructure and tooling](https://www.bbc.co.uk/rd/articles/2024-06-mitigating-llm-hallucinations-in-text-summarisation), and run local inference on repurposed GPUs in my lab with tools like Ollama, llama.cpp and Open WebUI.
+
+Extensive experience with Docker and building infrastructure on cloud providers like AWS, Azure, Cloudflare and DigitalOcean, and on-premises with OpenStack and common Linux networking tools. Built and ran a [live web service](https://medium.com/@prehensile/why-i-made-pastcards-fc4406cc5330) with Kubernetes. Deployment via Vercel, Render and Heroku and CI via GitHub Actions. Comfortable deploying and using datastores like MySQL/MariaDB & PostgreSQL, MongoDB, Redis, and Neo4j for knowledge graphs.
+
+Regularly work with Raspberry Pi, comfortable with Arduino, ESP32/8266, MicroPython, MQTT, and intermediate electronics. I've worked in game engines like Unity and Unreal to support VR and spatial audio projects, and I'm a former iOS and Flash developer.
 
 ## Other experience
 
-I'm committed to building communities, as an organiser of [Dorkbot Manchester](https://dorkbotmcr.org/), a volunteer producer/curator for the [Electromagnetic Field festival](https://www.emfcamp.org/), and a member of [Greater Manchester Repair Cafes](https://repaircafesgm.org.uk/). I frequently donate my time and skills to arts projects around Manchester, and I mentor early-stage creatives and technologists. I regularly speak at tech, art and design events around the UK, and I am an occasional guest lecturer at Manchester Metropolitan University and University of the Arts London. I am a [DIY printmaker](https://www.instagram.com/thriftyink/) and from time to time I collaborate with artists to help them make technically ambitious or unusual work.
+I'm committed to building communities, as an organiser of [Dorkbot Manchester](https://dorkbotmcr.org/), a volunteer producer/curator for the [Electromagnetic Field festival](https://www.emfcamp.org/), and a member of [Greater Manchester Repair Cafes](https://repaircafesgm.org.uk/). I frequently donate my time and skills to arts projects around Manchester, and I mentor early-stage creatives and technologists. I regularly speak at tech, art and design events around the UK, and I am an occasional guest lecturer at Manchester Metropolitan University and University of the Arts London.
 
 ---
 
@@ -45,7 +50,9 @@ I help my clients to understand emerging creative technologies through a mix of 
 ### The BBC Research & Development Years
 #### 2016 — 2024, Senior Producer & Creative Technologist → Lead Foresight Researcher
 
-As a producer at BBC R&D, I designed and led exploratory projects around emerging media technologies, most notably [voice assistants](https://www.bbc.co.uk/rd/projects/talking-with-machines) and [spatial audio](https://www.bbc.co.uk/rd/blog/2021-01-audio-augmented-reality-spatial-voice). As a technologist, I built prototypes on [my own and other projects](https://www.bbc.co.uk/rd/people/henry-cooke?Type=Projects&Decade=All) to get a practitioner's feel for technologies and their possibilities.
+As a producer at BBC R&D, I designed and led exploratory projects around emerging media technologies, most notably [voice assistants](https://www.bbc.co.uk/rd/projects/talking-with-machines) and [spatial audio](https://www.bbc.co.uk/rd/blog/2021-01-audio-augmented-reality-spatial-voice). Typically, this involved running cross-disciplinary teams of around 5-7 developers, designers, and researchers, setting project goals, creative direction, and technical oversight.
+
+As a technologist, I built prototypes on [my own and other projects](https://www.bbc.co.uk/rd/people/henry-cooke?Type=Projects&Decade=All) to get a practitioner's feel for technologies and their possibilities.
 
 As a researcher, I frequently [published](https://www.semanticscholar.org/author/Henry-Cooke/46422799) guidelines and papers communicating our findings. I spent my last few years [building](https://www.bbc.co.uk/rd/blog/2022-07-introducing-r-and-d-futures) futures and foresight practices around the organisation and publishing very well-received [foresight reports](https://www.bbc.co.uk/rd/articles/2025-06-social-media-change-issues-problems-report).
 
@@ -56,7 +63,7 @@ In 2008, my instincts were leading me to the creative possibilities opening up o
 
 This time was also marked by artistic collaborations. Highlights include work with [Dora Garcia](https://twentythreemillionstories.org/) and [Crystal Bennes](https://www.crystalbennes.com/portfolio/when-computers-were-women/), and experimental theatre projects leading to [The Body](https://nigelandlouise.com/The-Body) at the Barbican in 2015 — "[a seat-shaking, soul-searching techno-futurist experience](https://www.theguardian.com/stage/2015/nov/22/the-body-review-barbican)" which won that year's Oxford Samuel Beckett Theatre Trust Award.
 
-Sometimes these threads came together. In 2013, I collaborated on [a magical talking throne](http://elkworks.co.uk/throne) for a Christmas event at Kensington Palace, and in 2019 I [explored audience-tracking](https://motherultimate.com/projects/theatre) with legendary immersive company [Punchdrunk](https://www.punchdrunk.com).
+Sometimes these threads came together. In 2013, I collaborated on [a magical talking throne](http://elkworks.co.uk/throne) for a Christmas event at Kensington Palace, and in 2019 I took a brief sabbatical from the BBC to [explore audience-tracking](https://motherultimate.com/projects/theatre) with legendary immersive company [Punchdrunk](https://www.punchdrunk.com).
 
 ### The Design Agency Years
 #### 2004 — 2008, Flash Developer
