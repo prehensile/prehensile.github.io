@@ -5,9 +5,19 @@ description: "@prehensile's home on github"
 baseurl: "" # the subpath of your site, e.g. /blog/
 url: "http://prehensile.github.io" # the base hostname & protocol for your site
 twitter_username: prehensile
-github_username: prehnsile
+github_username: prehensile
 
 # Build settings
 markdown: kramdown
 
-exclude: ["*.sh", "package.json", "package-lock.json","Dockerfile","cv/src","cv/build"]
+exclude: 
+  - "*.sh"
+  - package.json
+  - package-lock.json
+  - Dockerfile
+  - cv/src
+  - cv/build
+  - CLAUDE.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock

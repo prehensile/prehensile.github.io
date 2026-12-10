@@ -4,3 +4,8 @@ _site
 
 # build intermediate: mdpdf writes HTML next to the source, the build moves it to cv/cv.html
 cv/src/cv.html
+
+.env
+.bundle
+vendor
+.envrc
