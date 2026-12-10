@@ -9,6 +9,10 @@ github_username: prehensile
 
 # Build settings
 markdown: kramdown
+plugins:
+  - jekyll-paginate
+paginate: 20
+paginate_path: "/blog/page:num/"
 
 exclude: 
   - "*.sh"
