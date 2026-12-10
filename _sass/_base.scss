@@ -83,6 +83,10 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 300;
 }
 
+h1, h2 {
+    font-weight: 350;
+}
+
 
 
 /**
@@ -118,6 +122,15 @@ blockquote {
     > :last-child {
         margin-bottom: 0;
     }
+}
+
+blockquote.note {
+    color: $text-color;
+    background-color: darken($background-color, 4%);
+    padding: $spacing-unit / 2;
+    font-size: $base-font-size;
+    letter-spacing: normal;
+    font-style: normal;
 }
 
 
