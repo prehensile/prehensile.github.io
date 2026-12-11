@@ -71,34 +71,34 @@ You'll need a medium level of tech tinkering skills to build the server, or get 
 ###  1. Install Ubuntu Server on the base unit
 We'll put the hardware together later. Nothing special about this - just write the Ubuntu Server ISO to a USB stick and boot it on the ThinkCentre. You'll need a monitor and keyboard connected to do this, and you may need to tweak the BIOS settings so that the machine will boot from USB.
 
-During the install process, make sure that remote SSH login is enabled by installing OpenSSH server. This is so you can detach the keyboard and monitor and run the machine as a headless server, logging in from your usual working computer.
+During the install process, make sure that **remote SSH login** is enabled by installing **OpenSSH server**. This is so you can detach the keyboard and monitor and run the machine as a headless server once the install process is complete, logging in from your usual working computer.
 
 ###  2. Put the hardware together
-- Shut down the base unit if it's not already off.
-- Flip it over and take the cover off the M.2 slots on the underside. 
-- Fit the M.2 connector on the end of the riser's ribbon cable into a spare M.2 slot.
+- **Shut down** the base unit if it's not already off.
+- **Flip it over** and take the cover off the M.2 slots on the **underside**. 
+- Fit the **M.2 connector** on the end of the riser's ribbon cable into a **spare M.2 slot**.
 - Figure out a way to have the PCIe end of the riser sit on top of the base unit. I'll leave this up to you and your spatial intelligence and what fits best in your workspace! Mine looks like [this](/assets/blog/ai-server/rig-dec26.jpg).
-- Plug power from the DA-2 into the power socket at the PCIe end of the riser. If you got the same one as me, there's a section of the power input block which is handily labelled "Dell DA-2".
-- Connect the power cable from the power out socket on the riser to the power in socket on your GPU card.
-- Fit the GPU card into the PCIe slot on the riser.
+- Fit the **GPU card** into the PCIe slot on the riser.
+- Plug **power** from the DA-2 into the power socket at the **PCIe end of the riser**. If you got the same one as me, there's a section of the power input block which is handily labelled "Dell DA-2".
+- Connect the power cable from the **power out** socket on the riser to the **power in** socket on your GPU card.
 
 That's it! You've got the hardware assembled. Now to install some software.
 
 ###  3. Install NVIDIA drivers
-Power the system back on again - making sure GPU power is on before powering on the ThinkCentre. You should see the fans on your card spin. Log in over SSH. Installing NVIDIA drivers on Linux is infamously finicky and fraught with peril; I think it's got better recently, but be prepared to exercise some persistence. I'd recommend starting with Ubuntu's own guide [here](https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/) - hopefully that will Just Work. I use driver version 580 - `nvidia-driver-580` - as I've had problems with newer versions of the driver on older cards. I also use the nonfree version, because apparently the free version can also be glitchy on older cards.
+Power the system back on again - making the DA-2 is powered on before powering on the ThinkCentre. You should see the fans on your card spin. Log in over SSH. Installing NVIDIA drivers on Linux is infamously finicky and fraught with peril; I think it's got better recently, but be prepared to exercise some persistence. I'd recommend starting with Ubuntu's own guide [here](https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/) - hopefully that will Just Work. I use driver version 580 - `nvidia-driver-580` - as I've had problems with newer versions of the driver on older cards. I also use the **nonfree version**, because apparently the free version can also be glitchy on older cards.
 
 If you run into problems, there's plenty of information online, and you can, of course, ask a bigger AI for help. It will work eventually!
 
 When you've successfully installed the drivers, run `nvidia-smi` to check that the drivers are installed and the card is recognised.
 
-> **Throttling the GPU for stability.** I've seen the card in this rig fail after being pushed at 100% GPU utilisation for a while, suddenly starting to output garbage characters. If you're seeing strange behaviour under sustained load too, read the troubleshooting tip at the end of this post.
+> **Throttling the GPU for stability.** I've seen the card in this rig fail after being pushed at 100% GPU utilisation for a while, suddenly starting to output garbage characters. If you're seeing strange behaviour under sustained load too, read the [troubleshooting tip](#throttling) at the end of this post.
 {: .note}
 
 ###  4. Install Ollama
 This bit's easy, you can follow the [Linux guide](https://docs.ollama.com/linux) provided on [ollama.com](https://ollama.com). Once it's installed, check everything's working by running a model, e.g. `ollama run qwen3.5:9b`, then run `ollama ps` in another terminal: it should show the model running 100% on the GPU. If it says CPU, something's gone wrong with the drivers.
 
 > **Choosing a model.**
-> It can be hard to know what model to run if you're new to all of this. My shortest answer to this is: the biggest version of [qwen](https://ollama.com/library/qwen3.5) that'll fit in your GPU's VRAM. More notes on model choice, and what all the numbers mean, below.
+> It can be hard to know what model to run if you're new to all of this. My shortest answer to this is: the biggest version of [qwen](https://ollama.com/library/qwen3.5) that'll fit in your GPU's VRAM. [More notes on model choice](#choosing-a-model), and what all the numbers mean, below.
 {: .note}
 
 ###  5. Install Open WebUI
@@ -110,11 +110,11 @@ Once it's running, I'd recommend setting up Web Search in the admin settings, so
 
 Once you have these building blocks all working together, you have the basis for a complete system, congratulations! Time to start playing with it and seeing what you can do. Take a look at the video in the [introduction post]({% post_url 2026-12-10-worst-possible-ai-server-intro %}) to see this rig in action.
 
-I'd recommend setting up some `systemd` services, so that all of the software pieces will start automatically when the machine boots up. See the note on that below.
+I'd recommend setting up some `systemd` services, so that all of the software pieces will start automatically when the machine boots up. See the [note on that](#system-services) below.
 
 # Notes
 
-> ### Troubleshooting tip: Throttling the GPU for stability.
+> ### Troubleshooting tip: Throttling the GPU for stability. {#throttling}
 > On the particular GeForce card in this rig, I was noticing an intermittent failure mode while running LLMs. After a little while, the text output would just become strings of garbage characters, usually long lines of `\\\\\\\\\\\\\\\\\\\\\\\\\\\`. This would persist across runs: once the failure mode had been hit, I'd just get the garbage, even if I tried different models, restarting Ollama, switching to llama.cpp, whatever. The only thing that fixed it was a reboot. 
 >
 > Eventually, I figured out that the card was becoming faulty under extended load: that is, after it'd been processing at a solid 100% capacity for an extended chunk of time. The fix was to **underclock it**, using `nvidia-smi`'s `-lgc` (lock GPU clock) and `-pl` (power limit) options. I'd recommend trying the same if you see this problem, or other instability under prolonged load. 
@@ -124,12 +124,12 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 > nvidia-smi -lgc 300,1095
 > nvidia-smi -pl 125
 > ```
-> These settings don't persist on reboot, so to apply them every time, make a script and a service file as outlined below. Make it `Type=oneshot`, as it doesn't need to stay running, and leave out the User/Group lines, as the `nvidia-smi` commands need root.
+> These settings don't persist on reboot, so to apply them every time, make a script and a service file as [outlined below](#system-services). Make it `Type=oneshot`, as it doesn't need to stay running, and leave out the User/Group lines, as the `nvidia-smi` commands need root.
 >
 > My assumption here is that an old, faulty card just can't cope with being thrashed at full power!
 {: .note}
 
-> ### Choosing a model, and understanding model naming. 
+> ### Choosing a model, and understanding model naming. {#choosing-a-model}
 > The rule of thumb I gave above is a decent one: the biggest version of [qwen](https://ollama.com/library/qwen3.5) that'll fit. I've generally found that models from the Chinese labs perform best on limited hardware, particularly Qwen and [DeepSeek-R1](https://ollama.com/library/deepseek-r1). There's an honourable mention to [Mistral](https://huggingface.co/mistralai), too. Honestly, Ollama makes it so easy to try different models, I'd just recommend trying some I've just mentioned, plus having a look at what's popular on [Ollama's model page](https://ollama.com/search).
 > 
 > In order to better understand how models are named and released, let's dissect one.
@@ -142,7 +142,7 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 > Most people reckon **q4_K_M** is the sweet spot for quantization: it doesn't lose *too* much accuracy, and results in more manageable model sizes. Ollama usually defaults to **q4_K_M** models for this reason. As a general rule, while trying to find a model that fits your GPU memory, parameter count is more important than greater quantization accuracy. In other words: a model with more parameters at a less accurate quant will feel more powerful than a model with fewer parameters and a more accurate quant.
 {: .note}
 
-> ### Setting up system services.
+> ### Setting up system services. {#system-services}
 > This can be intimidating if you've not done it before, but really a systemd service file is just a text file telling systemd about the piece of software you'd like to run as a system service - that is: always on in the background, starting when the system boots. The Ollama docs [outline](https://docs.ollama.com/linux#adding-ollama-as-a-startup-service-recommended) how to do it for Ollama specifically, but you can adapt the method there to make any service. 
 >
 > For Open WebUI (and other things), I write a little script in my home directory that launches the app, and then make a service file that runs the script on startup. The benefit of doing it this way is that I can tweak and debug the launch script without having to change the service file every time - I can just set up the service once, then leave it alone.
