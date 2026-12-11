@@ -12,7 +12,7 @@ This post concentrates on technical details of the build. You can read [the othe
 > If you're here because you're interested in running AI/LLMs on your own computer, but you don't really care about the details of building a whole server, the short answer is: one of [Ollama](https://ollama.com/) or [LM Studio](https://lmstudio.ai/) will do the job for you. LM Studio is the more user-friendly option if you're new to all of this, Ollama is the more powerful option. Both will run on a computer that's been made within the last 4 or 5 years or so, although you'll need a graphics chip (GPU) with at least 8GB of memory, ideally more, to run most AI models at a usable speed.
 {: .note}
 
-I'm using AI & LLM interchangeably - for accuracy, this rig is focussed on running LLMs - Large Language Models.
+I'm using AI & LLM interchangeably in this post. For accuracy: this rig is focussed on running Large Language Models - LLMs.
 
 # The current build
 
@@ -71,13 +71,13 @@ You'll need a medium level of tech tinkering skills to build the server, or get 
 ###  1. Install Ubuntu Server on the base unit
 We'll put the hardware together later. Nothing special about this - just write the Ubuntu Server ISO to a USB stick and boot it on the ThinkCentre. You'll need a monitor and keyboard connected to do this, and you may need to tweak the BIOS settings so that the machine will boot from USB.
 
-During the install process, make sure that remote SSH login is enabled. This is so you can detach the keyboard and monitor and run the machine as a headless server, logging in from your usual working computer.
+During the install process, make sure that remote SSH login is enabled by installing OpenSSH server. This is so you can detach the keyboard and monitor and run the machine as a headless server, logging in from your usual working computer.
 
 ###  2. Put the hardware together
 - Shut down the base unit if it's not already off.
 - Flip it over and take the cover off the M.2 slots on the underside. 
 - Fit the M.2 connector on the end of the riser's ribbon cable into a spare M.2 slot.
-- Figure out a way to have the PCIe end of the riser sit on top of the base unit. I'll leave this up to you and your spatial intelligence and what fits best in your workspace! Mine looks like this: [pic]
+- Figure out a way to have the PCIe end of the riser sit on top of the base unit. I'll leave this up to you and your spatial intelligence and what fits best in your workspace! Mine looks like [this](/assets/blog/ai-server/rig-dec26.jpg).
 - Plug power from the DA-2 into the power socket at the PCIe end of the riser. If you got the same one as me, there's a section of the power input block which is handily labelled "Dell DA-2".
 - Connect the power cable from the power out socket on the riser to the power in socket on your GPU card.
 - Fit the GPU card into the PCIe slot on the riser.
@@ -85,7 +85,7 @@ During the install process, make sure that remote SSH login is enabled. This is 
 That's it! You've got the hardware assembled. Now to install some software.
 
 ###  3. Install NVIDIA drivers
-Power the system back on again - making sure GPU power is on before powering on the ThinkCentre. You should see the fans on your card spin. Log in over SSH. Installing NVIDIA drivers on Linux is infamously finicky and fraught with peril; I think it's got better recently, but be prepared to exercise some persistence. I'd recommend starting with Ubuntu's own guide [here](https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/) - hopefully that will Just Work. I use driver version 580 - I've had problems with newer versions of the driver on older cards. I also use the nonfree version, because apparently the free version can also be glitchy on older cards.
+Power the system back on again - making sure GPU power is on before powering on the ThinkCentre. You should see the fans on your card spin. Log in over SSH. Installing NVIDIA drivers on Linux is infamously finicky and fraught with peril; I think it's got better recently, but be prepared to exercise some persistence. I'd recommend starting with Ubuntu's own guide [here](https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/) - hopefully that will Just Work. I use driver version 580 - `nvidia-driver-580` - as I've had problems with newer versions of the driver on older cards. I also use the nonfree version, because apparently the free version can also be glitchy on older cards.
 
 If you run into problems, there's plenty of information online, and you can, of course, ask a bigger AI for help. It will work eventually!
 
@@ -108,7 +108,7 @@ Once it's running, I'd recommend setting up Web Search in the admin settings, so
 
 ## Huge success!
 
-Once you have these building blocks all working together, you have the basis for a complete system, congratulations! Time to start playing with it and seeing what you can do.
+Once you have these building blocks all working together, you have the basis for a complete system, congratulations! Time to start playing with it and seeing what you can do. Take a look at the video in the [introduction post]({% post_url 2026-12-10-worst-possible-ai-server-intro %}) to see this rig in action.
 
 I'd recommend setting up some `systemd` services, so that all of the software pieces will start automatically when the machine boots up. See the note on that below.
 
@@ -124,7 +124,7 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 > nvidia-smi -lgc 300,1095
 > nvidia-smi -pl 125
 > ```
-> These settings don't persist on reboot, so to apply them every time, make a script and a service file as outlined below. Make it `Type=oneshot`, as it doesn't need to stay running.
+> These settings don't persist on reboot, so to apply them every time, make a script and a service file as outlined below. Make it `Type=oneshot`, as it doesn't need to stay running, and leave out the User/Group lines, as the `nvidia-smi` commands need root.
 >
 > My assumption here is that an old, faulty card just can't cope with being thrashed at full power!
 {: .note}
@@ -139,7 +139,7 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 > - **9b**: 9 billion parameters. Parameter count is roughly a measure of how much information the model retained from its training data when it was trained. More parameters means a model with a wider breadth of knowledge. 
 > - **q4_K_M**: quantized to 4-bit. You can think of quantization a bit like compression - it reduces the size of a model file. The fewer quantization bits, the smaller the model, but this also reduces its accuracy. In practice, this feels like a model becomes less smart (and less coherent) as the quantization loses accuracy. A **q3** model is noticeably less effective than a **q4**.
 >
-> Most people reckon **q4_K_M** is the sweet spot for quantization: it doesn't lose *too* much accuracy, and results in more manageable model sizes. Ollama defaults to **q4_K_M** models for this reason. As a general rule, while trying to find a model that fits your GPU memory, parameter count is more important than greater quantization accuracy. In other words: a model with more parameters at a less accurate quant will feel more powerful than a model with fewer parameters and a more accurate quant.
+> Most people reckon **q4_K_M** is the sweet spot for quantization: it doesn't lose *too* much accuracy, and results in more manageable model sizes. Ollama usually defaults to **q4_K_M** models for this reason. As a general rule, while trying to find a model that fits your GPU memory, parameter count is more important than greater quantization accuracy. In other words: a model with more parameters at a less accurate quant will feel more powerful than a model with fewer parameters and a more accurate quant.
 {: .note}
 
 > ### Setting up system services.
@@ -150,6 +150,7 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 > ~/start-openwebui.sh
 > ```
 > #!/bin/bash
+> export DATA_DIR=~/.open-webui
 > exec ~/.local/bin/uvx --python 3.11 open-webui@latest serve
 > ```
 >
