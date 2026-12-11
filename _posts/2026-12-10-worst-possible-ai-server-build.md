@@ -130,7 +130,7 @@ I'd recommend setting up some `systemd` services, so that all of the software pi
 {: .note}
 
 > ### Choosing a model, and understanding model naming. {#choosing-a-model}
-> The rule of thumb I gave above is a decent one: the biggest version of [qwen](https://ollama.com/library/qwen3.5) that'll fit. I've generally found that models from the Chinese labs perform best on limited hardware, particularly Qwen and [DeepSeek-R1](https://ollama.com/library/deepseek-r1). There's an honourable mention to [Mistral](https://huggingface.co/mistralai), too. Honestly, Ollama makes it so easy to try different models, I'd just recommend trying some I've just mentioned, plus having a look at what's popular on [Ollama's model page](https://ollama.com/search).
+> The rule of thumb I gave above is a decent one: the biggest version of [qwen](https://ollama.com/library/qwen3.5) that'll fit. I've generally found that models from the Chinese labs perform best on limited hardware, particularly Qwen and [DeepSeek-R1](https://ollama.com/library/deepseek-r1). Une mention d'honneur to [Mistral](https://huggingface.co/mistralai), too. Honestly, Ollama makes it so easy to try different models, I'd just recommend trying some I've just mentioned, plus having a look at what's popular on [Ollama's model page](https://ollama.com/search).
 > 
 > In order to better understand how models are named and released, let's dissect one.
 >
