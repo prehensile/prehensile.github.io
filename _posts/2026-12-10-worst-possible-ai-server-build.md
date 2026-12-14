@@ -102,9 +102,13 @@ This bit's easy, you can follow the [Linux guide](https://docs.ollama.com/linux)
 {: .note}
 
 ###  5. Install Open WebUI
-The [documentation](https://docs.openwebui.com/getting-started/quick-start/) lists two main methods: Docker and Python. I prefer Python, because I've found the connection to Ollama from Open WebUI to be unreliable when it's running through Docker. I'd also recommend running it with **uv**, per the docs.
+The [documentation](https://docs.openwebui.com/getting-started/quick-start/) lists two main methods: Docker and Python. I prefer Python, because I've found the connection to Ollama from Open WebUI to be finicky to set up when it's running through Docker. I'd also recommend running it with **uv**, per the docs.
 
-Once it's running, I'd recommend setting up Web Search in the admin settings, so that models can search the web. Do that by clicking your username in the bottom left of the browser window, then **Settings** > **Web Search**. I found Tavily the easiest (and most free) search engine to set up - you'll need to sign up at [Tavily's site](https://docs.tavily.com) and get an API key.
+Once it's running, you'll need to do some setup. Point your browser at the instance of Open WebUI you just set up - remember that you're setting this up on a remote machine, so if you see any URLs during the setup process containing names like `localhost` or `127.0.0.1`, you'll need to replace that with the name or network IP address of your rig. The first user account created will be the admin user.
+
+You'll need to connect Open WebUI to Ollama. Do that by clicking your username in the bottom left of the browser window (assuming you're the admin user), then **Settings** > **AI** > **Connections**. The base URL will most likely be http://localhost:11434 (`localhost` is correct here because you're telling Open WebUI, which is running on your server, to talk to Ollama, which is also on your server).
+
+I'd also recommend setting up Web Search in the admin settings, so that models can search the web. The setting is in **Settings** > **Capabilities** **Web Search**. I found Tavily the easiest (and most free) search engine to set up - you'll need to sign up at [Tavily's site](https://docs.tavily.com) and get an API key.
 
 ## Huge success!
 
