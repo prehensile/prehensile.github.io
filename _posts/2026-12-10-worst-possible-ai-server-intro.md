@@ -7,7 +7,7 @@ categories: blog
 
 <iframe title="Introducing: The Worst Possible AI Server" src="https://peertube.org/videos/embed/x9W3SFvWG5D1gJAaegjm6e" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0; width: 100%; aspect-ratio: 16 / 9;"></iframe>
 
-The Worst Possible AI server is something that I've been tinkering away on for nearly two years now. It cost about £250 in used parts from ebay, and it can do a suprisingly useful amount of stuff.
+The Worst Possible AI server is something that I've been tinkering away on for a while now. It cost about £250 in used parts from ebay, and it can do a suprisingly useful amount of stuff.
 
 This post is an overview of the project, and my motivations for doing it at all. There's a [companion build log]({% post_url 2026-12-10-worst-possible-ai-server-build %}) if you're interested in the technical details.
 
