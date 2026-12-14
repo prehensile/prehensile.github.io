@@ -108,10 +108,21 @@ Once it's running, I'd recommend setting up Web Search in the admin settings, so
 
 ## Huge success!
 
-Once you have these building blocks all working together, you have the basis for a complete system, congratulations! Time to start playing with it and seeing what you can do. Take a look at the video in the [introduction post]({% post_url 2026-12-10-worst-possible-ai-server-intro %}) to see this rig in action.
+Once you have these building blocks all working together, you have the basis for a complete system, congratulations! Time to start playing with it and seeing what you can do. Take a look at the video in the [introduction post]({% post_url 2026-12-10-worst-possible-ai-server-intro %}) to see this rig in action - in the video, I demonstrate some basic chat and web research use cases with Open WebUI.
 
-I'd recommend setting up some `systemd` services, so that all of the software pieces will start automatically when the machine boots up. See the [note on that](#system-services) below.
+# What's next?
 
+Once you've got everything working, there's a few things you can try next.
+
+First, an easy one: I'd recommend setting up some `systemd` services, so that all of the software pieces will start automatically when the machine boots up. See the [note on that](#system-services) below.
+
+Second: on top of the software mentioned above, I've also been test-driving the following, with some success:
+- [OpenCode](https://opencode.ai/) for code assistance / vibecoding
+- [nanobot](https://nanobot.wiki/) as personal assistant 
+- [Kokoro](https://github.com/hexgrad/kokoro) for generating speech
+- [WhisperX](https://github.com/m-bain/whisperx) for transcribing speech
+
+I've also been experimenting with [Qwen4-35B-A3B](https://huggingface.co/blog/qwen4) via [Strata](https://github.com/niko1221/strata) to get a really powerful model running on the rig. I'll be giving all of these use cases their own writeups as the tinkering shakes down to a steady state for each one.
 # Notes
 
 > ### Troubleshooting tip: Throttling the GPU for stability. {#throttling}

@@ -5,9 +5,9 @@ date:   2026-12-10 13:34:00
 categories: blog
 ---
 
-<iframe title="Introducing: The Worst Possible AI Server" src="https://peertube.org/videos/embed/skcyzaVF7JwKU2U2pquTn5" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0; width: 100%; aspect-ratio: 16 / 9;"></iframe>
+<iframe title="Introducing: The Worst Possible AI Server" src="https://peertube.org/videos/embed/x9W3SFvWG5D1gJAaegjm6e" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0; width: 100%; aspect-ratio: 16 / 9;"></iframe>
 
-The Worst Possible AI server is something that I've been tinkering away on for a while now. It costs about £250 in used parts from ebay, and it can do a suprisingly useful amount of stuff.
+The Worst Possible AI server is something that I've been tinkering away on for nearly two years now. It cost about £250 in used parts from ebay, and it can do a suprisingly useful amount of stuff.
 
 This post is an overview of the project, and my motivations for doing it at all. There's a [companion build log]({% post_url 2026-12-10-worst-possible-ai-server-build %}) if you're interested in the technical details.
 
@@ -24,12 +24,14 @@ And that is very cool and interesting, but I've noticed that even in these commu
 
 This is fair enough - in many cases, folks are trying to get the best performance they can, to see how close they can get to the level of power provided by the big guys. But it does tend to put this kind of experimentation and self-direction out of reach of most people. I don't know about you, but I definitely don't have a few grand lying around to spend on computers.
 
-But here's another thing: a lot of everyday use of AI systems isn't the high-end stuff. It's using them as a smarter search engine, helping to find things online, or using them to work through a quick idea, or technical query. You don't need mammoth amounts of computing power for that. 
+But here's another thing: a lot of everyday use of AI systems isn't the high-end stuff. It's using them as a smarter search engine, helping to find things online, or using them to work through a quick idea, or technical query. You don't need mammoth amounts of computing power for that.
 
 The Worst Possible AI server is my attempt to answer all of this. It can be built pretty cheaply, from used parts - which also contributes to a circular economy, keeping things out of landfill. And because it's built from used parts, you're not trying to buy new hardware in a market that is currently pretty crazy. It can run capable enough models to meet everyday uses, without needing a giant datacentre in your neighbourhood, or handing over your data to tech giants whose motives you may not share. 
 
 Sometimes you don't need hyperscale. Sometimes, you need just enough compute for your home, or street, or building. A friend of mine described it as an "AI smallholding", which I love. 
 
-I've put a detailed build log [here]({% post_url 2026-12-10-worst-possible-ai-server-build %}) if you'd like to try building one yourself, and there's a demo of it in use in the [video version of this post](https://peertube.org/w/skcyzaVF7JwKU2U2pquTn5). As I continue to chip away on the project, my aim is to publish full how-to guides, along with workshop material. I'd love to see just-good-enough AI servers popping up all over the place, serving groups of friends, households, community projects. People taking the means of access to technology into their own hands. I'm not the only one, either: my pal (and occasional co-conspirator) Wesley Goatley is [scratching at a similar set of ideas](https://www.instagram.com/p/Det7_VqFyEm), and I was interested to see artist Simon Wilkinson of BRiGHTBLACK talk about [self-hosted AI for artists recently](https://brightblack.substack.com/p/punk-ai?r=4ifp3&utm_source=notes-share-action&utm_medium=web), along with a vision of a decentralised network of DIY AI services, run by its users.
+In the video version of this post, I show a demo of [Open WebUI](https://openwebui.com/) for some basic chat and web search cases, and I've also had some success running [OpenCode](https://opencode.ai/) on the rig for code assistance / vibecoding, [nanobot](https://nanobot.wiki/) for personal assistance, and [Kokoro](https://github.com/hexgrad/kokoro) and [WhisperX](https://github.com/m-bain/whisperx) for speaking and transcribing speech.
+
+I've put a detailed build log [here]({% post_url 2026-12-10-worst-possible-ai-server-build %}) if you'd like to try building one yourself, and there's a demo of it in use in the [video version of this post](https://peertube.org/w/x9W3SFvWG5D1gJAaegjm6e). As I continue to chip away on the project, my aim is to publish full how-to guides, along with workshop material. I'd love to see just-good-enough AI servers popping up all over the place, serving groups of friends, households, community projects. People taking the means of access to technology into their own hands. I'm not the only one, either: my pal (and occasional co-conspirator) Wesley Goatley is [scratching at a similar set of ideas](https://www.instagram.com/p/Det7_VqFyEm), and I was interested to see artist Simon Wilkinson of BRiGHTBLACK talk about [self-hosted AI for artists recently](https://brightblack.substack.com/p/punk-ai?r=4ifp3&utm_source=notes-share-action&utm_medium=web), along with a vision of a decentralised network of DIY AI services, run by its users.
 
 And then, given that low-end also means low-power, I'm going to see if I can run the whole thing off solar :)
