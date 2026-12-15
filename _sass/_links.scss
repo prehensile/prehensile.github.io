@@ -1,6 +1,13 @@
 /**
  * Link-in-bio page (_layouts/links.html)
  */
+// Pale tint of the avatar's mint background (#acd9bc)
+$links-background-color: #def0e4;
+
+.links-page {
+    background-color: $links-background-color;
+}
+
 .links {
     max-width: 480px;
     margin: 0 auto;

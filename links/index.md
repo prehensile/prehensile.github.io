@@ -2,7 +2,7 @@
 title: prehensile
 layout: links
 permalink: /links/
-avatar: /assets/links/avatar-placeholder.svg
+avatar: /assets/links/avatar.jpg
 socials:
   - label: LinkedIn
     icon: linkedin
