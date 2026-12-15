@@ -3,7 +3,7 @@ title: prehensile.github.io
 email: me@prehensile.co.uk
 description: "@prehensile's home on github"
 baseurl: "" # the subpath of your site, e.g. /blog/
-url: "http://prehensile.github.io" # the base hostname & protocol for your site
+url: "https://prehensile.co.uk" # the base hostname & protocol for your site
 domain: prehensile.co.uk # custom domain (CNAME); links containing it count as internal
 twitter_username: prehensile
 github_username: prehensile

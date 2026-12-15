@@ -24,8 +24,8 @@ socials:
 # Thumbnails come from each post's `thumbnail:` front matter.
 article: worst-possible-ai-server-intro
 links:
-  - title: about me
-    emoji: 🌐
+  - title: About me
+    emoji: 👋
     url: https://prehensile.co.uk/
   - title: Blog
     emoji: ✍️

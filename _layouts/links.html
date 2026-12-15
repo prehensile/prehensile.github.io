@@ -3,9 +3,8 @@
 
   {% comment %}
     Own <head> rather than head.html, so the preview tags sit inside it.
-    site.url is the old github.io host, so absolute URLs use site.domain.
   {% endcomment %}
-  {% capture links_base %}https://{{ site.domain }}{% endcapture %}
+  {% assign links_base = site.url %}
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
