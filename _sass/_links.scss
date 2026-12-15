@@ -78,7 +78,7 @@ html:has(.links-page) {
     align-items: center;
     gap: $spacing-unit / 2;
     padding: $spacing-unit / 3;
-    border: 1.5px solid darken($links-background-bottom, 20%);
+    border: 1.5px solid lighten($grey-color, 15%);
     border-radius: 6px;
     background-color: #fff;
     color: $text-color;
