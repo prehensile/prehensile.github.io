@@ -9,7 +9,7 @@
 }
 
 .links-header {
-    margin-bottom: $spacing-unit;
+    margin-bottom: $spacing-unit / 2;
 
     h1 {
         font-size: 32px;
@@ -19,6 +19,76 @@
     p {
         color: $grey-color-dark;
     }
+}
+
+.links-avatar {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto $spacing-unit / 2;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.links-socials {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-unit / 1.5;
+    list-style: none;
+    margin: 0 0 $spacing-unit;
+    font-size: 24px;
+
+    a {
+        color: $grey-color-dark;
+
+        &:hover {
+            color: $brand-color;
+        }
+    }
+}
+
+.links-article {
+    display: block;
+    margin-bottom: $spacing-unit;
+    border: 1px solid $grey-color-light;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #fff;
+    color: $text-color;
+    text-align: left;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    &:hover {
+        border-color: $brand-color;
+        text-decoration: none;
+
+        .links-article-title {
+            color: $brand-color;
+        }
+    }
+}
+
+.links-article-meta,
+.links-article-title {
+    display: block;
+    padding: 0 $spacing-unit / 2;
+}
+
+.links-article-meta {
+    padding-top: $spacing-unit / 2;
+    font-size: $small-font-size;
+    color: $grey-color;
+}
+
+.links-article-title {
+    padding-bottom: $spacing-unit / 2;
+    font-size: 18px;
 }
 
 .links-list {
