@@ -24,10 +24,13 @@ article:
   image: /assets/blog/ai-server/rig-dec26.jpg
 links:
   - title: prehensile.co.uk
+    emoji: 🌐
     url: https://prehensile.co.uk/
   - title: Blog
+    emoji: ✍️
     url: /blog/
   - title: Timeline
+    emoji: 🗓️
     url: /timeline/
 ---
 
