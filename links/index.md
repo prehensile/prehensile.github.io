@@ -5,19 +5,19 @@ permalink: /links/
 avatar: /assets/links/avatar-placeholder.svg
 socials:
   - label: LinkedIn
-    icon: fab fa-linkedin
+    icon: linkedin
     url: https://www.linkedin.com/in/henrycooke/
   - label: Instagram
-    icon: fab fa-instagram
+    icon: instagram
     url: https://www.instagram.com/prehensile/
   - label: Mastodon
-    icon: fab fa-mastodon
+    icon: mastodon
     url: https://assemblag.es/@prehensile
   - label: Bluesky
-    icon: fa-brands fa-bluesky
+    icon: bluesky
     url: https://bsky.app/profile/prehensile.bsky.social
   - label: GitHub
-    icon: fab fa-github
+    icon: github
     url: https://github.com/prehensile/
 article:
   slug: worst-possible-ai-server-intro

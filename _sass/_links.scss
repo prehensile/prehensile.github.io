@@ -36,31 +36,40 @@
     gap: $spacing-unit / 1.5;
     list-style: none;
     margin: 0 0 $spacing-unit;
-    font-size: 24px;
 
     a {
+        display: block;
         color: $grey-color-dark;
 
         &:hover {
             color: $brand-color;
         }
     }
+
+    svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .links-article {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit / 2;
     margin-bottom: $spacing-unit;
+    padding: $spacing-unit / 3;
     border: 1px solid $grey-color-light;
     border-radius: 6px;
-    overflow: hidden;
     background-color: #fff;
     color: $text-color;
     text-align: left;
 
     img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
+        flex: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 4px;
         object-fit: cover;
     }
 
@@ -77,18 +86,15 @@
 .links-article-meta,
 .links-article-title {
     display: block;
-    padding: 0 $spacing-unit / 2;
 }
 
 .links-article-meta {
-    padding-top: $spacing-unit / 2;
     font-size: $small-font-size;
     color: $grey-color;
 }
 
 .links-article-title {
-    padding-bottom: $spacing-unit / 2;
-    font-size: 18px;
+    line-height: 1.3;
 }
 
 .links-list {
