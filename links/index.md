@@ -2,7 +2,7 @@
 title: "@prehensile"
 description: "Henry Cooke, aka @prehensile: blog, timeline and where to find me elsewhere."
 layout: links
-permalink: /links/
+permalink: /linkinbio/
 avatar: /assets/links/avatar.jpg
 socials:
   - label: LinkedIn
