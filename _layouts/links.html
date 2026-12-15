@@ -25,19 +25,33 @@
       </ul>
       {% endif %}
 
+      {% comment %}
+        Article card: the most recent post by default. Set `article:` in the
+        page's front matter to pin a post instead, by slug, URL or filename.
+        The thumbnail comes from the post's own `thumbnail:` front matter.
+      {% endcomment %}
       {% if page.article %}
-      {% assign article = site.posts | where: "slug", page.article.slug | first %}
+        {% for post in site.posts %}
+          {% if post.slug == page.article or post.url == page.article or post.path contains page.article %}
+            {% assign article = post %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% assign article_label = "From the blog" %}
+      {% else %}
+        {% assign article = site.posts.first %}
+        {% assign article_label = "Latest post" %}
+      {% endif %}
       {% if article %}
       <a class="links-article" href="{{ article.url | relative_url }}">
-        {% if page.article.image %}
-        <img src="{{ page.article.image | relative_url }}" alt="">
+        {% if article.thumbnail %}
+        <img src="{{ article.thumbnail | relative_url }}" alt="">
         {% endif %}
         <span class="links-article-text">
-          <span class="links-article-meta">From the blog · {{ article.date | date: "%-d %b %Y" }}</span>
+          <span class="links-article-meta">{{ article_label }} · {{ article.date | date: "%-d %b %Y" }}</span>
           <span class="links-article-title">{{ article.title }}</span>
         </span>
       </a>
-      {% endif %}
       {% endif %}
 
       <div class="links-divider" aria-hidden="true">···</div>

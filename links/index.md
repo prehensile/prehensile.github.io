@@ -19,9 +19,9 @@ socials:
   - label: GitHub
     icon: github
     url: https://github.com/prehensile/
-article:
-  slug: worst-possible-ai-server-intro
-  image: /assets/blog/ai-server/rig-dec26.jpg
+# Article card shows the latest post unless pinned here (slug, URL or filename).
+# Thumbnails come from each post's `thumbnail:` front matter.
+article: worst-possible-ai-server-intro
 links:
   - title: prehensile.co.uk
     emoji: 🌐

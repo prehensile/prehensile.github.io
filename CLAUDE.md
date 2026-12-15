@@ -20,7 +20,8 @@ Generated output is committed to the repo; the Actions push commits back to
 |---|---|
 | `index.html`, `css/` | Hand-written landing page (static HTML, not a Jekyll layout) |
 | `_layouts/`, `_includes/`, `_sass/` | Jekyll templates (theme: `jekyll-theme-primer` via github-pages) |
-| `_posts/` | Old blog posts (2018–19) → `/blog/YYYY/MM/DD/...` |
+| `_posts/` | Blog posts → `/blog/YYYY/MM/DD/...`. Optional `thumbnail:` front matter (square image path) |
+| `links/index.md`, `_layouts/links.html`, `_sass/_links.scss` | Link-in-bio page at `/links/`. Article card shows the latest post, or the one pinned by `article:` (slug, URL or filename) |
 | `talks/` | Talk pages, markdown with `layout: page` and explicit `permalink` |
 | `clock/`, `assets/` | Static bits |
 | `_cv/` | CV **source and build**: `src/cv.md`, `src/style.css`, mdpdf scripts |

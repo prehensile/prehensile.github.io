@@ -3,6 +3,7 @@ layout: post
 title:  "Introducing: The Worst Possible AI Server"
 date:   2026-12-10 13:34:00
 categories: blog
+thumbnail: /assets/blog/ai-server/intro-thumb.jpg
 ---
 
 <iframe title="Introducing: The Worst Possible AI Server" src="https://peertube.org/videos/embed/x9W3SFvWG5D1gJAaegjm6e" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0; width: 100%; aspect-ratio: 16 / 9;"></iframe>

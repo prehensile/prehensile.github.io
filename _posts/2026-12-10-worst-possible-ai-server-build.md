@@ -3,6 +3,7 @@ layout: post
 title:  "The Worst Possible AI Server: Build log"
 date:   2026-12-10 14:11:00
 categories: blog
+thumbnail: /assets/blog/ai-server/rig-dec26.jpg
 ---
 
 I've posted [elsewhere]({% post_url 2026-12-10-worst-possible-ai-server-intro %}) about the overall aims for The Worst Possible AI Server project; in summary, I've been trying to work out how to build a cheap AI server from used parts that is just good enough to run useful models. It won't compete with AI services provided by big tech companies, but for a surprising amount of everyday use, that's just fine. 
