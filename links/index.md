@@ -23,10 +23,10 @@ article:
   slug: worst-possible-ai-server-intro
   image: /assets/blog/ai-server/rig-dec26.jpg
 links:
-  - title: Website
+  - title: prehensile.co.uk
     url: https://prehensile.co.uk/
-  - title: CV
-    url: /cv/
+  - title: Blog
+    url: /blog/
   - title: Timeline
     url: /timeline/
 ---
