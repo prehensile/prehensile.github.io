@@ -42,9 +42,10 @@ html:has(.links-page) {
 
 .links-avatar {
     display: block;
-    width: 96px;
-    height: 96px;
+    width: 120px;
+    height: 120px;
     margin: 0 auto $spacing-unit / 2;
+    border: 3px solid $links-accent-color;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -87,6 +88,7 @@ html:has(.links-page) {
         flex: none;
         width: 64px;
         height: 64px;
+        border: 1px solid $grey-color;
         border-radius: 4px;
         object-fit: cover;
     }
