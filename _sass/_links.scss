@@ -107,11 +107,11 @@ $links-accent-color: #9f4299;
 }
 
 .links-divider {
-    margin: $spacing-unit / 2 0;
-    font-size: 24px;
+    margin: $spacing-unit / 3 0;
+    font-size: 16px;
     line-height: 1;
-    letter-spacing: 6px;
-    padding-left: 6px; // balance the trailing letter-spacing so the dots centre
+    letter-spacing: 2px;
+    padding-left: 2px; // balance the trailing letter-spacing so the dots centre
     color: $grey-color;
 }
 
