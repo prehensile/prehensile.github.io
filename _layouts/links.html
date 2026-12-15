@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  <body>
+    <main class="links">
+
+      <header class="links-header">
+        <h1>{{ page.title }}</h1>
+        {{ content }}
+      </header>
+
+      <ul class="links-list">
+        {% for link in page.links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+
+    </main>
+  </body>
+
+</html>
