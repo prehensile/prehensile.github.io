@@ -78,7 +78,7 @@ html:has(.links-page) {
     align-items: center;
     gap: $spacing-unit / 2;
     padding: $spacing-unit / 3;
-    border: 1.5px solid lighten($grey-color, 15%);
+    border: 1.5px solid $grey-color-dark;
     border-radius: 6px;
     background-color: #fff;
     color: $text-color;
@@ -88,7 +88,7 @@ html:has(.links-page) {
         flex: none;
         width: 64px;
         height: 64px;
-        border: 1px solid $grey-color;
+        border: 1.5px solid lighten($grey-color, 15%);
         border-radius: 4px;
         object-fit: cover;
     }
