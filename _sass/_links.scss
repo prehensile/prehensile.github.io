@@ -21,8 +21,9 @@ $links-accent-color: #9f4299;
     margin-bottom: $spacing-unit / 2;
 
     h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-weight: 500;
         font-size: 32px;
-        letter-spacing: -1px;
     }
 
     p {

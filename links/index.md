@@ -1,5 +1,5 @@
 ---
-title: prehensile
+title: "@prehensile"
 layout: links
 permalink: /links/
 avatar: /assets/links/avatar.jpg
