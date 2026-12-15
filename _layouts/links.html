@@ -40,6 +40,8 @@
       {% endif %}
       {% endif %}
 
+      <div class="links-divider" aria-hidden="true">···</div>
+
       <ul class="links-list">
         {% for link in page.links %}
         <li><a href="{{ link.url }}">{% if link.emoji %}<span aria-hidden="true">{{ link.emoji }}</span> {% endif %}{{ link.title }}</a></li>

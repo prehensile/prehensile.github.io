@@ -67,7 +67,6 @@ $links-accent-color: #9f4299;
     display: flex;
     align-items: center;
     gap: $spacing-unit / 2;
-    margin-bottom: $spacing-unit;
     padding: $spacing-unit / 3;
     border: 1px solid $grey-color-light;
     border-radius: 6px;
@@ -105,6 +104,15 @@ $links-accent-color: #9f4299;
 
 .links-article-title {
     line-height: 1.3;
+}
+
+.links-divider {
+    margin: $spacing-unit / 2 0;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: 6px;
+    padding-left: 6px; // balance the trailing letter-spacing so the dots centre
+    color: $grey-color;
 }
 
 .links-list {
