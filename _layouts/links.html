@@ -1,10 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
-  {% include head.html %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+  {% comment %}
+    Own <head> rather than head.html, so the preview tags sit inside it.
+    site.url is the old github.io host, so absolute URLs use site.domain.
+  {% endcomment %}
+  {% capture links_base %}https://{{ site.domain }}{% endcapture %}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="{{ page.url | prepend: links_base }}">
+    <link rel="icon" href="{{ page.avatar | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ page.avatar | relative_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.domain }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:url" content="{{ page.url | prepend: links_base }}">
+    <meta property="og:image" content="{{ page.avatar | prepend: links_base }}">
+    <meta property="og:image:width" content="480">
+    <meta property="og:image:height" content="480">
+    <meta property="og:image:alt" content="Illustrated portrait of Henry Cooke">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="{{ "/css/main.css" | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+  </head>
 
   <body class="links-page">
     <main class="links">

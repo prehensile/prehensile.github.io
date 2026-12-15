@@ -1,5 +1,6 @@
 ---
 title: "@prehensile"
+description: "Henry Cooke, aka @prehensile: blog, timeline and where to find me elsewhere."
 layout: links
 permalink: /links/
 avatar: /assets/links/avatar.jpg
@@ -23,7 +24,7 @@ socials:
 # Thumbnails come from each post's `thumbnail:` front matter.
 article: worst-possible-ai-server-intro
 links:
-  - title: prehensile.co.uk
+  - title: about me
     emoji: 🌐
     url: https://prehensile.co.uk/
   - title: Blog
