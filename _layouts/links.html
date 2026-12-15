@@ -4,7 +4,7 @@
   {% include head.html %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
 
   <body class="links-page">
     <main class="links">
@@ -44,7 +44,15 @@
 
       <ul class="links-list">
         {% for link in page.links %}
-        <li><a href="{{ link.url }}">{% if link.emoji %}<span aria-hidden="true">{{ link.emoji }}</span> {% endif %}{{ link.title }}</a></li>
+        {% assign external = false %}
+        {% if link.url contains "://" %}{% unless link.url contains site.domain %}{% assign external = true %}{% endunless %}{% endif %}
+        <li>
+          <a href="{{ link.url }}">
+            <span class="links-emoji" aria-hidden="true">{{ link.emoji }}</span>
+            <span class="links-label">{{ link.title }}</span>
+            <span class="links-arrow" aria-hidden="true">{% if external %}↗{% else %}→{% endif %}</span>
+          </a>
+        </li>
         {% endfor %}
       </ul>
 
